@@ -1,0 +1,482 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>Ahmed Ramadan — A2R</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0d10;--card:#16181d;--ink:#f5f5f2;--mut:#a8adb8;--acc:#e5322d;--line:#262a33}
+@media(prefers-color-scheme:light){:root{--bg:#f7f7f4;--card:#fff;--ink:#14161a;--mut:#5c6270;--line:#e5e5df}}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .6s;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}button{font-family:inherit;cursor:pointer;min-height:36px}
+.wrap{max-width:1080px;margin:auto;padding:0 18px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:10px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:20px}.brand b{color:var(--acc)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}.nav a{text-decoration:none;padding:10px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;background:var(--card)}
+.hero{text-align:center;padding:30px 0 8px}.sig{width:min(340px,78vw);height:auto}
+.sig-dark{display:none}@media(prefers-color-scheme:light){.sig-white{display:none}.sig-dark{display:inline}}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.3;margin:6px 0 8px;font-weight:900}h1 .hl{color:var(--acc)}
+.sub{color:var(--mut);font-size:17px;max-width:640px;margin:0 auto;line-height:1.9}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:800;text-decoration:none;border:1px solid var(--line);background:var(--card);min-height:48px}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;transition:background .6s}
+.palette{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 4px;color:var(--mut);font-size:13px;font-weight:700}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.dots{display:flex;gap:6px}.dot{width:22px;height:22px;min-height:22px;border-radius:50%;background:transparent;border:0;padding:0;position:relative}
+.dot:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--line)}.dot.on:after{background:var(--acc)}
+.showcase{position:relative;max-width:560px;margin:22px auto 0}
+.showcase img{width:100%;aspect-ratio:1;border-radius:26px;object-fit:cover;display:block;border:1px solid var(--line)}
+.cap{position:absolute;inset-inline:14px;bottom:14px;background:rgba(0,0,0,.62);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.side{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px}
+#prev{inset-inline-start:10px}#next{inset-inline-end:10px}
+section{margin-top:56px}h2{font-size:28px;font-weight:900;margin:0 0 6px}h2 span{color:var(--acc)}
+.lead{color:var(--mut);line-height:1.9;margin:0 0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.work{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);text-align:start;padding:0;color:var(--ink)}
+.work img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.work .t{padding:11px 13px;font-weight:800;font-size:14px;line-height:1.6}.work .t small{display:block;color:var(--mut);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card .ic{font-size:30px}.card h3{margin:10px 0 6px;font-size:19px}.card p{color:var(--mut);line-height:1.9;margin:0}
+.card a.more{display:inline-block;margin-top:12px;color:var(--acc);font-weight:900;text-decoration:none;padding:8px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 10px}
+.stat b{font-size:30px;color:var(--acc);display:block}.stat span{color:var(--ink);font-weight:900;font-size:17px;display:block;margin:6px 0 4px}.stat p{color:var(--mut);font-weight:600;font-size:14px;line-height:1.8;margin:0}
+.skills{display:flex;flex-wrap:wrap;gap:9px}.skill{padding:11px 17px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:800}
+.cvlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;color:var(--mut);line-height:1.85}
+.cvlist li{position:relative;padding-inline-start:24px}.cvlist li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--acc);font-weight:900}
+.cvlist b{color:var(--ink)}
+.contact{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px 20px}
+.phone{font-size:clamp(26px,5vw,34px);font-weight:900;direction:ltr;display:inline-block;text-decoration:none;margin:8px 0;padding:6px}
+footer{text-align:center;color:var(--mut);margin-top:44px;line-height:2}footer .sig{width:190px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+#lb.open{display:flex}#lb img{max-width:min(92vw,720px);max-height:82vh;border-radius:18px}
+#lbClose{position:absolute;top:16px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:0;font-size:20px;background:#fff;color:#111;z-index:2}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;font-size:24px;background:rgba(255,255,255,.92);color:#111;z-index:2}
+#lbPrev{inset-inline-start:14px}#lbNext{inset-inline-end:14px}
+#lbCap{position:absolute;bottom:max(16px,env(safe-area-inset-bottom,0px));inset-inline:16px;text-align:center;color:#fff;font-weight:800;text-shadow:0 1px 8px #000}
+#toTop{position:fixed;inset-inline-end:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:26px;font-weight:900;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;transition:background .6s;z-index:40}
+#toTop.show{display:block;animation:toTopIn .3s ease}
+@keyframes toTopIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#toTop.show{animation:none}}
+html{scroll-behavior:smooth}section{scroll-margin-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.countBadge{display:inline-block;background:var(--acc);color:#fff!important;font-size:14px;font-weight:900;border-radius:999px;padding:2px 12px;vertical-align:middle;transition:background .6s}
+.chip small{opacity:.75;font-weight:700;margin-inline-start:4px}
+.results{color:var(--mut);font-weight:700;font-size:14px;margin:0 0 12px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);font-weight:700;padding:34px 16px;border:1px dashed var(--line);border-radius:20px;line-height:1.9}
+.loadMore{display:none;margin:18px auto 0;padding:14px 30px;border-radius:14px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:900;font-size:16px;transition:background .6s,color .6s}
+.loadMore.show{display:block}
+.loadMore:active{background:var(--acc);color:#fff}
+#miniNav{position:fixed;top:0;inset-inline:0;z-index:45;display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding:8px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .3s ease}
+#miniNav.show{transform:none}
+#miniNav a{text-decoration:none;font-size:13px;font-weight:800;padding:8px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+#miniNav a:active{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(prefers-reduced-motion:reduce){#miniNav{transition:none}}
+#lb{overflow:hidden;touch-action:none}
+#lbImg{transform-origin:center center;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#lbImg.zoomed{cursor:grab}
+#lbZoom{position:absolute;top:16px;inset-inline-start:16px;min-height:46px;padding:0 16px;border-radius:999px;border:0;font-size:15px;font-weight:900;background:#fff;color:#111;z-index:2}
+.work img{background:var(--line)}
+.numstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+@media(max-width:560px){.numstats{gap:8px}.numstat{padding:16px 4px!important}.numstat b{font-size:26px!important}.numstat span{font-size:13px!important}}
+.numstat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 10px}
+.numstat b{font-size:38px;color:var(--acc);display:block;line-height:1.2;transition:color .6s}
+.numstat span{font-weight:900;display:block;margin-top:4px}
+.numstat small{color:var(--mut);font-weight:600}
+.svc{display:flex;flex-direction:column}
+.svc ul{list-style:none;margin:10px 0 16px;padding:0;display:grid;gap:8px;color:var(--mut);line-height:1.8;flex:1}
+.svc li{position:relative;padding-inline-start:24px}.svc li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--acc);font-weight:900}
+.svc .wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;background:var(--acc);color:#fff;font-weight:900;text-decoration:none;min-height:48px;transition:background .6s}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;transition:background .6s}
+.step h3{margin:12px 0 6px;font-size:18px}.step p{color:var(--mut);line-height:1.9;margin:0}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 20px;margin-bottom:10px}
+details.faq summary{font-weight:900;padding:16px 0;cursor:pointer;line-height:1.8}
+details.faq p{color:var(--mut);line-height:1.95;margin:0 0 18px}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand">Ahmed Ramadan <b>· A2R</b></div>
+<nav class="nav"><a href="#services">خدماتي</a><a href="#designs">تصميم منتجات</a><a href="#center">تصميمات السنتر</a><a href="#characters">شخصيات</a><a href="#apps">تطبيقاتي ومواقعي</a><a href="#process">طريقة الشغل</a><a href="#faq">أسئلة شائعة</a><a href="#cv">السيرة الذاتية</a><a href="#contact">تواصل</a></nav></header>
+
+<div class="hero">
+<img class="sig sig-white" src="assets/img-001.svg" alt="توقيع Ahmed Ramadan A2R">
+<img class="sig sig-dark" src="assets/img-002.svg" alt="توقيع Ahmed Ramadan A2R">
+<h1 id="headline">أصمّم إعلانات منتجات<br>تليق <span class="hl">بالبراند</span></h1>
+<p class="sub">أنا أحمد رمضان — دي صفحة عرض مهاراتي والخدمات اللي بقدمها: تصميم منتجات وفيديوهات، تصميمات تعليمية وشخصيات، متاجر ومواقع وتطبيقات موبايل، وصيانة كمبيوتر وشبكات.</p>
+<div class="cta"><a class="btn primary" href="#services">شوف خدماتي</a><a class="btn" href="#designs">شوف الشغل</a><a class="btn" href="https://wa.me/201122154446" target="_blank" rel="noopener">💬 كلمني واتساب</a></div>
+<div class="palette"><button class="arrow" id="palPrev" aria-label="اللون السابق">›</button><div class="dots" id="dots"></div><span id="palName"></span><button class="arrow" id="palNext" aria-label="اللون التالي">‹</button></div>
+<div class="showcase"><img fetchpriority="high" decoding="async" id="showImg" src="assets/img-003.svg" alt="تصميم مميز من أعمال أحمد رمضان">
+<button class="side" id="prev" aria-label="السابق">›</button><button class="side" id="next" aria-label="التالي">‹</button>
+<div class="cap"><span id="showCap"></span><span id="showCount"></span></div></div>
+</div>
+
+<section aria-label="أعمالي بالأرقام"><div class="numstats">
+<div class="numstat"><b>85</b><span>تصميم منتجات</span><small>بأفكار وألوان مختلفة</small></div>
+<div class="numstat"><b>18</b><span>تصميم سنتر تعليمي</span><small>هوية وفريق ومواد</small></div>
+<div class="numstat"><b>20</b><span>شخصية</span><small>كاميرات وأجهزة بشكل مرح</small></div>
+</div></section>
+
+<section id="services"><h2>خدماتي <span>✨</span></h2>
+<p class="lead">كل خدمة مكتوب تحتها هتستلم إيه بالظبط. اختار اللي محتاجه ودوس الزر، هيفتح واتساب برسالة جاهزة باسم الخدمة.</p>
+<div class="cards">
+<div class="card svc"><div class="ic">🎨</div><h3>تصميم منتجات</h3><p>إعلانات منتجات جاهزة للنشر على السوشيال ميديا.</p><ul><li>فكرة ولون مختلفين لكل تصميم، من غير تكرار</li><li>المميزات المهمة ظاهرة بوضوح في التصميم</li><li>صورة المنتج الحقيقية بجودة عالية</li><li>منشور مكتوب جاهز مع التصميم</li></ul><a class="wa" href="https://wa.me/201122154446?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener">💬 اطلب الخدمة واتساب</a></div>
+<div class="card svc"><div class="ic">🎬</div><h3>فيديوهات منتجات</h3><p>فيديو قصير يعرض المنتج ومميزاته بشكل يجذب العميل.</p><ul><li>تعليق صوتي واضح وسريع</li><li>كل ميزة بتظهر على الشاشة وهي بتتقال</li><li>مشاهد تناسب طبيعة المنتج، ليل ونهار</li><li>مقاس مناسب للريلز والسوشيال ميديا</li></ul><a class="wa" href="https://wa.me/201122154446?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener">💬 اطلب الخدمة واتساب</a></div>
+<div class="card svc"><div class="ic">🎓</div><h3>تصميمات سنتر تعليمية</h3><p>تصميمات للسناتر والمدرسين بهوية واحدة متناسقة.</p><ul><li>تصميمات للمواد المختلفة وفريق التدريس</li><li>هوية بصرية موحدة للسنتر</li><li>ألوان وأفكار تناسب كل مادة</li><li>جاهزة للنشر على السوشيال ميديا</li></ul><a class="wa" href="https://wa.me/201122154446?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA%20%D8%B3%D9%86%D8%AA%D8%B1%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener">💬 اطلب الخدمة واتساب</a></div>
+<div class="card svc"><div class="ic">🎭</div><h3>شخصيات إعلانية</h3><p>شخصيات على شكل منتجاتك تخلي إعلانك يتشاف ويتفتكر.</p><ul><li>شخصية على شكل الكاميرا أو الجهاز أو المنتج</li><li>مشاهد مرحة تنفع للإعلانات والمناسبات</li><li>تنفع كواجهة ثابتة لصفحتك أو متجرك</li></ul><a class="wa" href="https://wa.me/201122154446?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener">💬 اطلب الخدمة واتساب</a></div>
+<div class="card svc"><div class="ic">🛒</div><h3>مواقع ومتاجر إلكترونية</h3><p>متجر كامل يبيع أونلاين وتديره من موبايلك.</p><ul><li>بحث وفلاتر وصفحات منتجات كاملة</li><li>سلة وطلب واتساب بالدفع عند الاستلام</li><li>لوحة تحكم سهلة لتعديل المنتجات والأسعار والصور</li><li>وضع فاتح وداكن وشكل مظبوط على الموبايل</li></ul><a class="wa" href="https://wa.me/201122154446?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener">💬 اطلب الخدمة واتساب</a></div>
+<div class="card svc"><div class="ic">📲</div><h3>تطبيقات موبايل</h3><p>تطبيقات عملية بأفكار تناسب احتياجك.</p><ul><li>تطبيق مصمم حوالين الفكرة اللي محتاجها</li><li>واجهة بسيطة وسهلة على المستخدم</li><li>خبرة في تطبيقات البيت والأطفال والشبكة والرسيفر</li></ul><a class="wa" href="https://wa.me/201122154446?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener">💬 اطلب الخدمة واتساب</a></div>
+<div class="card svc"><div class="ic">🖥️</div><h3>صيانة كمبيوتر وشبكات</h3><p>صيانة ودعم فني للأجهزة والشبكات.</p><ul><li>تثبيت وضبط أنظمة التشغيل والبرمجيات</li><li>معالجة أعطال السوفت وير</li><li>إعداد الشبكات وحماية الأجهزة</li><li>دعم فني لأنظمة وخوادم مايكروسوفت</li></ul><a class="wa" href="https://wa.me/201122154446?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1%20%D8%A3%D9%88%20%D8%B4%D8%A8%D9%83%D8%A7%D8%AA.%20%D9%85%D9%85%D9%83%D9%86%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" target="_blank" rel="noopener">💬 اطلب الخدمة واتساب</a></div>
+</div></section>
+
+<section id="designs"><h2>تصميم منتجات <span>🎨</span> <span class="countBadge" id="designsBadge"></span></h2>
+<p class="lead">85 تصميم منتج مميز ومتنوع من غير تكرار للصور، مع فلاتر حسب البراند. دوس على أي تصميم عشان تكبّره، واسحب أو استخدم الأسهم للتنقل.</p>
+<div class="filters" id="filters"></div><p class="results" id="designResults" aria-live="polite"></p><div class="grid" id="grid"></div><button class="loadMore" id="loadMore" type="button"></button></section>
+
+<section id="center"><h2>تصميمات السنتر <span>🎓</span> <span class="countBadge" id="centerBadge"></span></h2>
+<p class="lead">قسم لوحده لمختارات تعليمية متنوعة: هوية السنتر، فريق التدريس، وتصميمات للمواد المختلفة. دوس على أي تصميم عشان تكبّره، واسحب أو استخدم الأسهم للتنقل بين الصور.</p>
+<div class="filters" id="centerFilters"></div><p class="results" id="centerResults" aria-live="polite"></p><div class="grid" id="centerGrid"></div><button class="loadMore" id="centerMore" type="button"></button></section>
+
+<section id="characters"><h2>شخصيات <span>🎭</span> <span class="countBadge" id="charBadge"></span></h2>
+<p class="lead">20 شخصية على شكل كاميرات وأجهزة أمان وشبكات، بأفكار مرحة تنفع للإعلانات والسوشيال ميديا. دوس على أي شخصية عشان تكبّرها، واسحب أو استخدم الأسهم للتنقل.</p>
+<p class="results" id="charResults" aria-live="polite"></p><div class="grid" id="charGrid"></div><button class="loadMore" id="charMore" type="button"></button></section>
+
+<section id="apps"><h2>تطبيقاتي ومواقعي <span>🛠️</span></h2>
+<p class="lead">مش بس تصميم — ببني مواقع ومتاجر إلكترونية بلوحات تحكم، وكمان تطبيقات للبيت والأطفال والشبكة والرسيفر.</p>
+<div class="cards">
+<div class="card"><div class="ic">🛒</div><h3>مواقع ومتاجر إلكترونية</h3><p>أبني متاجر ومواقع كاملة: بحث وفلاتر، سلة وطلب واتساب بالدفع عند الاستلام، مفضلة ومقارنة منتجات، ووضع فاتح وداكن يشتغل كويس على الموبايل.</p></div>
+<div class="card"><div class="ic">🎛️</div><h3>لوحات تحكم وإدارة</h3><p>لوحات إدارة سهلة من الموبايل لتعديل المنتجات والأسعار والصور والخصومات، من غير ما تحتاج خبرة تقنية.</p></div>
+<div class="card"><div class="ic">🎬</div><h3>فيديوهات منتجات</h3><p>فيديوهات قصيرة للموديلات بتعليق صوتي، كل ميزة بتظهر على الشاشة وهي بتتقال، بمشاهد ليلية ونهارية حسب نوع الكاميرا.</p></div>
+<div class="card"><div class="ic">🏠</div><h3>A2R-Home</h3><p>تطبيق 3 في 1 للبيت: أدوات شبكة، عرض المحتوى على الشاشة، واستقباله، مع تبويب مخصص للكمبيوتر — كل ده من مكان واحد.</p></div>
+<div class="card"><div class="ic">🎈</div><h3>A2R-Kids</h3><p>تطبيق تعليمي للأطفال: الحروف والحيوانات والألوان والأرقام والأشكال، بطريقة بسيطة وممتعة تناسب الصغيرين.</p></div>
+<div class="card"><div class="ic">📶</div><h3>A2R-Link</h3><p>تطبيق لمشاركة الواي فاي بسهولة، عشان توصل اللي حواليك بالشبكة من غير تعقيد.</p></div>
+<div class="card"><div class="ic">📡</div><h3>A2R-SAT</h3><p>ريموت للرسيفر من الموبايل، مع إدارة القنوات وتعديل الملفات ومكتبة تشتغل من غير نت. (نسخة تجريبية)</p></div>
+</div></section>
+
+<section id="can"><h2>أقدر أعمل إيه <span>💪</span></h2>
+<p class="lead">صيانة كمبيوتر وشبكات، ومن أول فكرة التصميم لحد ما المنتج يتباع أونلاين.</p>
+<div class="skills">
+<span class="skill">🖥️ صيانة كمبيوتر</span><span class="skill">🌐 شبكات</span><span class="skill">🎨 تصميم إعلانات منتجات</span><span class="skill">📱 منشورات سوشيال ميديا جاهزة</span>
+<span class="skill">🎬 فيديوهات منتجات قصيرة</span><span class="skill">🛒 بناء متاجر إلكترونية</span>
+<span class="skill">🎛️ لوحات تحكم وإدارة</span><span class="skill">📲 تطوير تطبيقات</span><span class="skill">🔍 ظهور في بحث جوجل (SEO)</span>
+<span class="skill">🏷️ هوية بصرية وشعارات</span><span class="skill">📦 صفحات منتجات كاملة</span>
+<span class="skill">💬 طلبات واتساب ودفع عند الاستلام</span></div></section>
+
+<section id="process"><h2>طريقة الشغل <span>🧭</span></h2>
+<p class="lead">من أول رسالة لحد الاستلام، خطوات واضحة من غير لف.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>كلمني واتساب</h3><p>اختار الخدمة من فوق أو كلمني على طول، وقولي محتاج إيه بالظبط.</p></div>
+<div class="step"><div class="n">2</div><h3>نحدد المطلوب</h3><p>نتفق على الفكرة والمحتوى والمواصفات، وأي صور أو بيانات لازمة للشغل.</p></div>
+<div class="step"><div class="n">3</div><h3>التنفيذ والمعاينة</h3><p>أنفذ الشغل وأبعتلك معاينة تشوفها وتقول ملاحظاتك قبل الاعتماد.</p></div>
+<div class="step"><div class="n">4</div><h3>التعديل والاستلام</h3><p>نظبط أي تعديلات متفق عليها، وتستلم الشغل جاهز للنشر أو الاستخدام.</p></div>
+</div></section>
+
+<section id="why"><h2>ليه تشتغل معايا؟ <span>⭐</span></h2>
+<div class="cards">
+<div class="card"><div class="ic">💡</div><h3>كل مرة فكرة جديدة</h3><p>ألوان وتخطيطات مختلفة لكل تصميم، من غير تكرار نفس الشكل كل مرة.</p></div>
+<div class="card"><div class="ic">🎯</div><h3>مواصفات دقيقة</h3><p>بشتغل على مواصفات المنتج نفسه، والمميزات بتتعرض زي ما هي من غير مبالغة أو خلط بين الموديلات.</p></div>
+<div class="card"><div class="ic">🧩</div><h3>كل حاجة في مكان واحد</h3><p>تصميم وفيديو ومتجر وتطبيق وصيانة — مش محتاج تلف على كذا حد عشان تكمل شغلك.</p></div>
+<div class="card"><div class="ic">🔧</div><h3>فاهم تقنياً</h3><p>خبرتي في صيانة الكمبيوتر والشبكات بتخليني فاهم المنتجات التقنية اللي بصمم لها وبعرض مميزاتها صح.</p></div>
+<div class="card"><div class="ic">📱</div><h3>إدارة من الموبايل</h3><p>المتاجر ولوحات التحكم اللي ببنيها سهلة في الإدارة من الموبايل، من غير خبرة تقنية.</p></div>
+<div class="card"><div class="ic">👀</div><h3>الشغل قدامك</h3><p>85 تصميم منتجات و18 تصميم سنتر و20 شخصية معروضين في الصفحة دي، شوف المستوى بنفسك قبل ما تطلب.</p></div>
+</div></section>
+
+<section id="faq"><h2>أسئلة شائعة <span>❓</span></h2>
+<p class="lead">دوس على أي سؤال عشان تشوف إجابته.</p>
+<details class="faq"><summary>أطلب خدمة إزاي؟</summary><p>دوس زر طلب الخدمة تحت الخدمة اللي محتاجها، هيفتح واتساب برسالة جاهزة باسمها. ابعتها وقولي تفاصيل اللي محتاجه.</p></details>
+<details class="faq"><summary>محتاج أبعت إيه عشان نبدأ؟</summary><p>حسب الخدمة: صورة المنتج ومواصفاته للتصميم أو الفيديو، وبيانات المواد والمدرسين لتصميمات السنتر، ومنتجاتك وأسعارها للمتجر. لو مش عارف تبدأ منين، كلمني وأنا أقولك المطلوب.</p></details>
+<details class="faq"><summary>ممكن أطلب أكتر من خدمة مع بعض؟</summary><p>أيوه، زي تصميمات وفيديوهات لمنتجاتك مع متجر إلكتروني يعرضها ويبيعها، كله من مكان واحد وبنفس الهوية.</p></details>
+<details class="faq"><summary>المتجر بيتباع منه إزاي؟</summary><p>العميل يختار المنتجات في السلة ويأكد الطلب، فيوصلك الطلب على واتساب ببياناته ومنتجاته، والدفع عند الاستلام. وانت تدير المنتجات والأسعار من لوحة تحكم سهلة على موبايلك.</p></details>
+<details class="faq"><summary>بتشتغل صيانة كمبيوتر وشبكات كمان؟</summary><p>أيوه، صيانة كمبيوتر وشبكات ودعم فني لأنظمة مايكروسوفت، بجانب التصميم وبناء المتاجر والتطبيقات.</p></details>
+<details class="faq"><summary>السعر ومدة التنفيذ؟</summary><p>بيتحددوا حسب الخدمة وحجم الشغل المطلوب. كلمني واتساب بالتفاصيل وأقولك السعر والمدة قبل ما نبدأ.</p></details>
+</section>
+
+<section id="cv"><h2>السيرة الذاتية <span>CV</span></h2>
+<p class="lead">خبرات ومهارات في صيانة السوفت وير والدعم الفني والشبكات، بجانب التصميم وتعديل الصور.</p>
+<div class="cards">
+<div class="card"><h3>سوفت وير ودعم فني وشبكات</h3><ul class="cvlist">
+<li>تثبيت وضبط أنظمة التشغيل والبرمجيات</li>
+<li>معالجة أعطال السوفت وير</li>
+<li>إعداد الشبكات وحماية الأجهزة</li>
+</ul></div>
+<div class="card"><h3>أنظمة وخوادم مايكروسوفت</h3><ul class="cvlist">
+<li><b>Microsoft MCP/MCSE Track</b> — إدارة النظم والشبكات وخوادم مايكروسوفت</li>
+<li><b>Windows</b> — تثبيت وضبط ودعم فني</li>
+<li><b>Microsoft Office</b> — مستوى متقدم</li>
+</ul></div>
+<div class="card"><h3>تصميم وتصوير</h3><ul class="cvlist">
+<li><b>Photoshop</b> و<b>Lightroom</b> لتعديل الصور والجرافيك</li>
+<li>التصوير الفوتوغرافي</li>
+</ul></div>
+</div></section>
+
+<section id="contact"><div class="contact">
+<h2>محتاج خدمة من اللي فوق؟</h2>
+<p class="lead" style="margin-bottom:4px">كلمني واتساب على طول وقولي محتاج إيه</p>
+<a class="phone" href="https://wa.me/201122154446" target="_blank" rel="noopener">01122154446</a>
+<div class="cta"><a class="btn primary" href="https://wa.me/201122154446" target="_blank" rel="noopener">💬 واتساب</a></div>
+</div></section>
+
+<footer><img loading="lazy" decoding="async" class="sig sig-white" src="assets/img-004.svg" alt=""><img loading="lazy" decoding="async" class="sig sig-dark" src="assets/img-005.svg" alt="">
+<div>Ahmed Ramadan — A2R</div></footer>
+</div>
+<nav id="miniNav" aria-label="تنقل سريع"><a href="#services">✨ خدماتي</a><a href="#designs">🎨 تصميم منتجات</a><a href="#center">🎓 السنتر</a><a href="#characters">🎭 شخصيات</a><a href="#apps">🛠️ تطبيقاتي</a><a href="#process">🧭 طريقة الشغل</a><a href="#faq">❓ أسئلة</a><a href="#contact">💬 تواصل</a></nav>
+<button id="toTop" aria-label="الرجوع لأعلى الصفحة">↑</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="تكبير التصميم"><button id="lbClose" aria-label="إغلاق">✕</button><button id="lbZoom" type="button" aria-label="تكبير أو تصغير الصورة">🔍 كبّر</button><button class="lb-nav" id="lbPrev" aria-label="التصميم السابق">›</button><img id="lbImg" alt="تصميم مكبر"><button class="lb-nav" id="lbNext" aria-label="التصميم التالي">‹</button><div id="lbCap"></div></div>
+<script>
+var palettes=[{name:"أحمر",acc:"#e5322d"},{name:"كحلي",acc:"#2f6fed"},{name:"أخضر وذهبي",acc:"#1f9d55"},{name:"برتقالي",acc:"#f97316"},{name:"سماوي",acc:"#0ea5b7"},{name:"بنفسجي",acc:"#8b5cf6"}];
+var pal=0,palTimer,dots=document.getElementById('dots');
+palettes.forEach(function(p,i){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',p.name);d.onclick=function(){setPal(i);restartPal()};dots.appendChild(d)});
+function setPal(i){pal=(i+palettes.length)%palettes.length;document.documentElement.style.setProperty('--acc',palettes[pal].acc);
+document.getElementById('palName').textContent=palettes[pal].name;
+Array.prototype.forEach.call(dots.children,function(d,j){d.className='dot'+(j===pal?' on':'')});}
+function restartPal(){clearInterval(palTimer);palTimer=setInterval(function(){setPal(pal+1)},6000)}
+document.getElementById('palNext').onclick=function(){setPal(pal+1);restartPal()};
+document.getElementById('palPrev').onclick=function(){setPal(pal-1);restartPal()};
+setPal(0);setTimeout(restartPal,4000);
+var headlines=['أصمّم إعلانات منتجات<br>تليق <span class="hl">بالبراند</span>','أبني متاجر إلكترونية<br>تبيع <span class="hl">على واتساب</span>','تصميم وفيديو ومتجر<br>في <span class="hl">مكان واحد</span>','أشتغل صيانة كمبيوتر<br><span class="hl">وشبكات</span>'];
+var hi=0;setInterval(function(){hi=(hi+1)%headlines.length;document.getElementById('headline').innerHTML=headlines[hi]},5500);
+var works=[
+{img:"assets/img-006.svg",t:"Ruijie RG-RAP62",s:"تصميم مميز بالمميزات كاملة",b:"Ruijie"},
+{img:"assets/img-007.svg",t:"Imou Titan Pro 6MP",s:"مشهد ليلي بالمميزات كاملة",b:"Imou"},
+{img:"assets/img-008.svg",t:"Ruijie RG-RAP2266",s:"تصميم مميز بالمميزات كاملة",b:"Ruijie"},
+{img:"assets/img-009.svg",t:"Dahua DH-HFW1639TC-A-IL",s:"تصميم مميز بالمميزات كاملة",b:"Dahua"},
+{img:"assets/img-010.svg",t:"Dahua DH-HAC-T5E20P-A",s:"تصميم مميز بالمميزات كاملة",b:"Dahua"},
+{img:"assets/img-011.svg",t:"Imou Cruiser Triple 11MP",s:"مشهد ليلي بالمميزات كاملة",b:"Imou"},
+{img:"assets/img-012.svg",t:"Dahua DH-HDBW1639E1-A-IL",s:"كاميرا دوم",b:"Dahua"},
+{img:"assets/img-013.svg",t:"Imou Ranger 2 Pro",s:"كاميرا داخلية",b:"Imou"},
+{img:"assets/img-014.svg",t:"Imou IPC-S20EP",s:"كاميرا بعدستين",b:"Imou"},
+{img:"assets/img-015.svg",t:"Dahua DH-SD2C400NA-B-PV-PRO",s:"كاميرا متحركة",b:"Dahua"},
+{img:"assets/img-016.svg",t:"Dahua NVR4216-16P-4KS2/L",s:"جهاز تسجيل شبكي",b:"Dahua"},
+{img:"assets/img-017.svg",t:"Dahua KTH01",s:"انتركم مرئي",b:"Dahua"},
+{img:"assets/img-018.svg",t:"Dahua EAS",s:"بوابة حماية من السرقة",b:"Dahua"},
+{img:"assets/img-019.svg",t:"Dahua DHI-LM32-E330CA",s:"شاشة جيمنج",b:"Dahua"},
+{img:"assets/img-020.svg",t:"Ruijie RG-EG105G V3",s:"راوتر شبكات",b:"Ruijie"},
+{img:"assets/img-021.svg",t:"Imou IPC-K7FP-3H0WE",s:"كاميرا خارجية",b:"Imou"},
+{img:"assets/img-022.svg",t:"Dahua KTA02",s:"انتركم مرئي",b:"Dahua"},
+{img:"assets/img-023.svg",t:"Dahua DHI-NVR5864-EI",s:"جهاز تسجيل شبكي",b:"Dahua"},
+{img:"assets/img-024.svg",t:"Imou Cruiser Dual",s:"كاميرا بعدستين",b:"Imou"},
+{img:"assets/img-025.svg",t:"Dahua DH-HDW1439V-A-IL",s:"كاميرا دوم",b:"Dahua"},
+{img:"assets/img-026.svg",t:"Dahua DH-PFS3010-8ET-65",s:"سويتش شبكة",b:"Dahua"},
+{img:"assets/img-027.svg",t:"Dahua RAC 12U",s:"راك شبكة",b:"Dahua"},
+{img:"assets/img-028.svg",t:"Dahua HDCVI WizColor",s:"كاميرات ملونة ليلاً",b:"Dahua"},
+{img:"assets/img-029.svg",t:"سويتشات شبكة",s:"تصميم منتجات شبكات",b:"أخرى"},
+{img:"assets/img-030.svg",t:"Imou Ranger 2 3MP",s:"كاميرا داخلية",b:"Imou"},
+{img:"assets/img-031.svg",t:"Dahua DH-HFW1839TC-A-IL",s:"كاميرا خارجية",b:"Dahua"},
+{img:"assets/img-032.svg",t:"Imou Solar Cell",s:"كاميرا بالطاقة الشمسية",b:"Imou"},
+{img:"assets/img-033.svg",t:"Imou Cruiser Z",s:"كاميرا خارجية متحركة",b:"Imou"},
+{img:"assets/img-034.svg",t:"Imou IPC-S76DP-13M0N",s:"كاميرا بانوراما",b:"Imou"},
+{img:"assets/img-035.svg",t:"Dahua TiOC",s:"كاميرا ردع نشط",b:"Dahua"},
+{img:"assets/img-036.svg",t:"Xplod Audio",s:"تصميم منتجات صوت",b:"أخرى"},
+{img:"assets/img-037.svg",t:"Dahua DeepHub",s:"سبورة ذكية تفاعلية",b:"Dahua"},
+{img:"assets/img-038.svg",t:"Dahua DH-IPC-D1E20-A",s:"كاميرا دوم ECO",b:"Dahua"},
+{img:"assets/img-039.svg",t:"Dahua DH-IPC-HFW1230TL2-A",s:"كاميرا خارجية ECO",b:"Dahua"},
+{img:"assets/img-040.svg",t:"Imou A2",s:"كاميرا داخلية",b:"Imou"},
+{img:"assets/img-041.svg",t:"Dahua Cables",s:"كابلات شبكة وكاميرات",b:"Dahua"},
+{img:"assets/img-042.svg",t:"Dahua DH-IPC-EBW8842-AS",s:"كاميرا عين سمكة",b:"Dahua"},
+{img:"assets/img-043.svg",t:"Dahua PTZ",s:"كاميرا متحركة",b:"Dahua"},
+{img:"assets/img-044.svg",t:"Imou PT",s:"كاميرا خارجية متحركة",b:"Imou"},
+{img:"assets/img-045.svg",t:"دليل اختيار الكاميرا",s:"إزاي تختار الكاميرا المناسبة",b:"أخرى"},
+{img:"assets/img-046.svg",t:"UPS",s:"حماية من انقطاع الكهرباء",b:"أخرى"},
+{img:"assets/img-047.svg",t:"واي فاي أم سلكي؟",s:"مقارنة أنظمة الكاميرات",b:"أخرى"},
+{img:"assets/img-048.svg",t:"Dahua ECO NVR Kit",s:"طقم تسجيل وكاميرات",b:"Dahua"},
+{img:"assets/img-049.svg",t:"Dahua DH-H5A",s:"كاميرا واي فاي",b:"Dahua"},
+{img:"assets/img-050.svg",t:"قبل وبعد",s:"مقارنة التصوير الليلي",b:"أخرى"},
+{img:"assets/img-051.svg",t:"Dahua Full-Color",s:"ألوان كاملة ليلاً",b:"Dahua"},
+{img:"assets/img-052.svg",t:"Imou PT",s:"كاميرا متحركة بتصميم داكن",b:"Imou"},
+{img:"assets/img-053.svg",t:"Dahua DH-H3D / DH-H5D",s:"كاميرات داخلية",b:"Dahua"},
+{img:"assets/img-054.svg",t:"Dahua Bullet",s:"كاميرا خارجية ليلية",b:"Dahua"},
+{img:"assets/img-055.svg",t:"Dahua DH-HAC-T5E20P-A",s:"تصميم إضافي للموديل",b:"Dahua"},
+{img:"assets/img-056.svg",t:"Dahua Bullet & Dome",s:"كاميرات خارجية ودوم",b:"Dahua"},
+{img:"assets/img-057.svg",t:"Ruijie Gaming Router",s:"راوتر جيمنج",b:"Ruijie"},
+{img:"assets/img-058.svg",t:"Dahua DHI-NVR5464-EI",s:"جهاز تسجيل شبكي",b:"Dahua"},
+{img:"assets/img-059.svg",t:"Imou IPC-K3DP",s:"كاميرا ليلية",b:"Imou"},
+{img:"assets/img-060.svg",t:"Imou K3DP",s:"تصميم رمضاني",b:"Imou"},
+{img:"assets/img-061.svg",t:"Dahua WizColor",s:"ألوان ليلية واضحة",b:"Dahua"},
+{img:"assets/img-062.svg",t:"Dahua DH-H3B",s:"كاميرا للبيت",b:"Dahua"},
+{img:"assets/img-063.svg",t:"Dahua Security Systems",s:"أنظمة أمان متكاملة",b:"Dahua"},
+{img:"assets/img-064.svg",t:"Dahua HDCVI Dome",s:"كاميرا دوم",b:"Dahua"},
+{img:"assets/img-065.svg",t:"Imou Solar",s:"كاميرا بالطاقة الشمسية",b:"Imou"},
+{img:"assets/img-066.svg",t:"Imou Cruiser SC",s:"كاميرا خارجية متحركة",b:"Imou"},
+{img:"assets/img-067.svg",t:"Master Audio",s:"تصميم منتجات صوت",b:"Master"},
+{img:"assets/img-068.svg",t:"Dahua PoE Switch",s:"سويتش شبكة",b:"Dahua"},
+{img:"assets/img-069.svg",t:"Master Sound System",s:"نظام صوت",b:"Master"},
+{img:"assets/img-070.svg",t:"Dahua Smart Dual Light",s:"كاميرا بإضاءة مزدوجة",b:"Dahua"},
+{img:"assets/img-071.svg",t:"Dahua ECO",s:"كاميرات Bullet وDome",b:"Dahua"},
+{img:"assets/img-072.svg",t:"Imou Titan Pro",s:"تصميم إضافي بالمميزات",b:"Imou"},
+{img:"assets/img-073.svg",t:"Imou Solar",s:"كاميرا شمسية للحديقة",b:"Imou"},
+{img:"assets/img-074.svg",t:"Imou Bullet 2E",s:"كاميرا خارجية",b:"Imou"},
+{img:"assets/img-075.svg",t:"Dahua Fisheye 360",s:"كاميرا عين سمكة",b:"Dahua"},
+{img:"assets/img-076.svg",t:"Imou Ranger Mini",s:"كاميرا داخلية صغيرة",b:"Imou"},
+{img:"assets/img-077.svg",t:"Dahua SDT4E425 PTZ",s:"كاميرا متحركة",b:"Dahua"},
+{img:"assets/img-078.svg",t:"Dahua Cables",s:"كابلات بتصميم أحمر",b:"Dahua"},
+{img:"assets/img-079.svg",t:"Dahua DH-HFW1639TC",s:"كاميرا خارجية بتصميم ملوّن",b:"Dahua"},
+{img:"assets/img-080.svg",t:"Dahua PT2549",s:"كاميرا متحركة",b:"Dahua"},
+{img:"assets/img-081.svg",t:"Dahua Cable Roll",s:"بكرة كابلات",b:"Dahua"},
+{img:"assets/img-082.svg",t:"Dahua WizColor",s:"مقارنة التصوير الليلي",b:"Dahua"},
+{img:"assets/img-083.svg",t:"Master Home System",s:"نظام صوت للبيت",b:"Master"},
+{img:"assets/img-084.svg",t:"Dahua DH-HFW1431T1P-ZS",s:"كاميرا خارجية",b:"Dahua"},
+{img:"assets/img-085.svg",t:"Dahua ANPR WizMind",s:"قراءة لوحات السيارات",b:"Dahua"},
+{img:"assets/img-086.svg",t:"Master",s:"نظام صوت لغرفة المعيشة",b:"Master"},
+{img:"assets/img-087.svg",t:"Ruijie Reyee",s:"حلول شبكات",b:"Ruijie"},
+{img:"assets/img-088.svg",t:"Imou Ranger 2 4K",s:"كاميرا داخلية",b:"Imou"},
+{img:"assets/img-089.svg",t:"Dahua DH-HDBW1239E1-A-IL",s:"كاميرا دوم",b:"Dahua"},
+{img:"assets/img-090.svg",t:"Dahua DH-H3B Wi-Fi 6",s:"كاميرا واي فاي",b:"Dahua"}];
+var brandAcc={Dahua:"#e5322d",Imou:"#f97316",Ruijie:"#0ea5b7",Master:"#d4a017"};
+var filters=["الكل","Dahua","Imou","Ruijie","Master","أخرى"],curF="الكل",shown=18,BATCH=18;
+var fEl=document.getElementById('filters'),grid=document.getElementById('grid');
+document.getElementById('designsBadge').textContent=works.length+' تصميم';
+function visibleWorks(){return works.filter(function(w){return curF==="الكل"||w.b===curF})}
+filters.forEach(function(f){var n=f==="الكل"?works.length:works.filter(function(w){return w.b===f}).length;
+var b=document.createElement('button');b.className='chip'+(f===curF?' on':'');b.dataset.f=f;
+b.innerHTML=f+'<small>('+n+')</small>';
+b.onclick=function(){curF=f;shown=BATCH;Array.prototype.forEach.call(fEl.children,function(c){c.className='chip'+(c.dataset.f===f?' on':'')});
+if(brandAcc[f])document.documentElement.style.setProperty('--acc',brandAcc[f]);render()};fEl.appendChild(b)});
+function render(){var list=visibleWorks();grid.innerHTML='';
+document.getElementById('designResults').textContent='عرض '+Math.min(shown,list.length)+' من '+list.length+' تصميم';
+list.slice(0,shown).forEach(function(w,i){
+var b=document.createElement('button');b.className='work';
+b.innerHTML='<img loading="lazy" decoding="async" src="'+w.img+'" alt="تصميم '+w.t+'"><div class="t">'+w.t+'<small>'+w.s+'</small></div>';
+b.onclick=function(){openLightbox(list,i)};
+grid.appendChild(b)});
+var more=document.getElementById('loadMore'),rest=list.length-shown;
+more.className='loadMore'+(rest>0?' show':'');
+more.textContent='عرض المزيد ⬇ (باقي '+rest+')';}
+document.getElementById('loadMore').onclick=function(){shown+=BATCH;render()};
+render();
+var centerWorks=[
+{img:"assets/img-091.svg",t:"هوية السنتر",s:"شعار وتصميم تعريفي",c:"هوية وفريق"},
+{img:"assets/img-092.svg",t:"فريق التدريس",s:"تصميم جماعي للمعلمات",c:"هوية وفريق"},
+{img:"assets/img-093.svg",t:"فريق التدريس",s:"تصميم جماعي للمعلمين",c:"هوية وفريق"},
+{img:"assets/img-094.svg",t:"رياضيات — فارس",s:"تصميم مادة تعليمية",c:"رياضيات"},
+{img:"assets/img-095.svg",t:"إنجليزي — منة",s:"تصميم مادة تعليمية",c:"إنجليزي"},
+{img:"assets/img-096.svg",t:"إدارة السنتر",s:"تصميم تعريفي",c:"هوية وفريق"},
+{img:"assets/img-097.svg",t:"عربي — أحمد",s:"تصميم مادة تعليمية",c:"عربي"},
+{img:"assets/img-098.svg",t:"إنجليزي — عمر",s:"تصميم مادة تعليمية",c:"إنجليزي"},
+{img:"assets/img-099.svg",t:"رياضيات — منى",s:"تصميم مادة تعليمية",c:"رياضيات"},
+{img:"assets/img-100.svg",t:"علوم — مصطفى",s:"تصميم مادة تعليمية",c:"علوم"},
+{img:"assets/img-101.svg",t:"عربي — روان",s:"تصميم مادة تعليمية",c:"عربي"},
+{img:"assets/img-102.svg",t:"رياضيات — عمر",s:"تصميم مادة تعليمية",c:"رياضيات"},
+{img:"assets/img-103.svg",t:"علوم — عبد الرحمن",s:"تصميم مادة تعليمية",c:"علوم"},
+{img:"assets/img-104.svg",t:"عربي — دينا",s:"تصميم مادة تعليمية",c:"عربي"},
+{img:"assets/img-105.svg",t:"دراسات — أحمد",s:"تصميم مادة تعليمية",c:"دراسات"},
+{img:"assets/img-106.svg",t:"رياضيات — منى",s:"نسخة ملوّنة مختلفة",c:"رياضيات"},
+{img:"assets/img-107.svg",t:"دراسات — طاهر",s:"تصميم مادة تعليمية",c:"دراسات"},
+{img:"assets/img-108.svg",t:"إنجليزي — منة الله",s:"تصميم مادة تعليمية",c:"إنجليزي"}];
+var centerFilters=["الكل","هوية وفريق","عربي","رياضيات","إنجليزي","علوم","دراسات"],curCenter="الكل";
+var cfEl=document.getElementById('centerFilters'),centerGrid=document.getElementById('centerGrid');
+var centerShown=12;
+document.getElementById('centerBadge').textContent=centerWorks.length+' تصميم';
+function visibleCenter(){return centerWorks.filter(function(w){return curCenter==="الكل"||w.c===curCenter})}
+function renderCenter(){var list=visibleCenter();centerGrid.innerHTML='';
+document.getElementById('centerResults').textContent='عرض '+Math.min(centerShown,list.length)+' من '+list.length+' تصميم';
+list.slice(0,centerShown).forEach(function(w,i){
+var b=document.createElement('button');b.className='work';
+b.innerHTML='<img loading="lazy" decoding="async" src="'+w.img+'" alt="تصميم سنتر: '+w.t+'"><div class="t">'+w.t+'<small>'+w.s+'</small></div>';
+b.onclick=function(){openLightbox(list,i)};centerGrid.appendChild(b)});
+var more=document.getElementById('centerMore'),rest=list.length-centerShown;
+more.className='loadMore'+(rest>0?' show':'');more.textContent='عرض المزيد ⬇ (باقي '+rest+')';}
+document.getElementById('centerMore').onclick=function(){centerShown+=12;renderCenter()};
+centerFilters.forEach(function(f){var n=f==="الكل"?centerWorks.length:centerWorks.filter(function(w){return w.c===f}).length;
+var b=document.createElement('button');b.className='chip'+(f===curCenter?' on':'');b.dataset.f=f;
+b.innerHTML=f+'<small>('+n+')</small>';
+b.onclick=function(){curCenter=f;centerShown=12;Array.prototype.forEach.call(cfEl.children,function(c){c.className='chip'+(c.dataset.f===f?' on':'')});renderCenter()};cfEl.appendChild(b)});
+renderCenter();
+var charWorks=[
+{img:"assets/img-109.svg",t:"شخصيات كاميرات وكأس",s:"شخصية مرحة للإعلانات"},
+{img:"assets/img-110.svg",t:"شخصية كاميرا",s:"شخصية مرحة للإعلانات"},
+{img:"assets/img-111.svg",t:"شخصية انتركم",s:"شخصية على شكل انتركم"},
+{img:"assets/img-112.svg",t:"روبوت كاميرا ولص",s:"مشهد حماية مرح"},
+{img:"assets/img-113.svg",t:"روبوت كاميرا في الشارع",s:"شخصية كاميرا متحركة"},
+{img:"assets/img-114.svg",t:"شخصية بوابة حماية ولص",s:"مشهد حماية مرح"},
+{img:"assets/img-115.svg",t:"شخصية كاميرا دوم",s:"شخصية على شكل كاميرا"},
+{img:"assets/img-116.svg",t:"شخصية كاميرا على الحائط",s:"شخصية على شكل كاميرا"},
+{img:"assets/img-117.svg",t:"شخصية كاميرا في الشارع",s:"شخصية على شكل كاميرا"},
+{img:"assets/img-118.svg",t:"مجموعة شخصيات الكاميرات",s:"كل الشخصيات في صورة واحدة"},
+{img:"assets/img-119.svg",t:"شخصية كاميرا عند الكاونتر",s:"شخصية مرحة للإعلانات"},
+{img:"assets/img-120.svg",t:"شخصية كاميرا — قريباً",s:"تصميم تشويقي"},
+{img:"assets/img-121.svg",t:"شخصية كاميرا وكاميرات",s:"شخصية مرحة للإعلانات"},
+{img:"assets/img-122.svg",t:"شخصية كاميرا في محل ملابس",s:"مشهد إعلاني مرح"},
+{img:"assets/img-123.svg",t:"شخصية رمضانية",s:"تصميم رمضاني مرح"},
+{img:"assets/img-124.svg",t:"شخصية راوتر",s:"شخصية على شكل راوتر"},
+{img:"assets/img-125.svg",t:"شخصية كاميرا دوم",s:"لقطة قريبة للشخصية"},
+{img:"assets/img-126.svg",t:"شخصية مشترك كهرباء",s:"شخصية مرحة للإعلانات"},
+{img:"assets/img-127.svg",t:"شخصية كاميرا خارجية",s:"شخصية على شكل كاميرا"},
+{img:"assets/img-128.svg",t:"شخصية كاميرا على الحائط",s:"شخصية على شكل كاميرا"}];
+var charGrid=document.getElementById('charGrid'),charShown=12;
+document.getElementById('charBadge').textContent=charWorks.length+' شخصية';
+function renderChars(){charGrid.innerHTML='';
+document.getElementById('charResults').textContent='عرض '+Math.min(charShown,charWorks.length)+' من '+charWorks.length+' شخصية';
+charWorks.slice(0,charShown).forEach(function(w,i){var b=document.createElement('button');b.className='work';
+b.innerHTML='<img loading="lazy" decoding="async" src="'+w.img+'" alt="شخصية: '+w.t+'"><div class="t">'+w.t+'<small>'+w.s+'</small></div>';
+b.onclick=function(){openLightbox(charWorks,i)};charGrid.appendChild(b)});
+var more=document.getElementById('charMore'),rest=charWorks.length-charShown;
+more.className='loadMore'+(rest>0?' show':'');more.textContent='عرض المزيد ⬇ (باقي '+rest+')';}
+document.getElementById('charMore').onclick=function(){charShown+=12;renderChars()};
+renderChars();
+var lbList=[],lbIndex=0,lbScale=1,lbTx=0,lbTy=0;
+function applyZoom(){var img=document.getElementById('lbImg');
+img.style.transform='translate('+lbTx+'px,'+lbTy+'px) scale('+lbScale+')';
+img.className=lbScale>1.01?'zoomed':'';
+document.getElementById('lbZoom').textContent=lbScale>1.01?'🔍 صغّر':'🔍 كبّر';}
+function resetZoom(){lbScale=1;lbTx=0;lbTy=0;applyZoom()}
+function setZoom(sc){lbScale=Math.max(1,Math.min(4,sc));if(lbScale<=1.01){lbTx=0;lbTy=0}applyZoom()}
+function updateLightbox(){var w=lbList[lbIndex];if(!w)return;var img=document.getElementById('lbImg');
+resetZoom();img.src=w.img;img.alt='تصميم مكبر: '+w.t;
+document.getElementById('lbCap').textContent=w.t+' — '+w.s+' · \u2066'+(lbIndex+1)+' / '+lbList.length+'\u2069 · دوس مرتين أو قرّب صوابعك للتكبير';}
+function openLightbox(list,index){lbList=list;lbIndex=index;updateLightbox();document.getElementById('lb').className='open'}
+function moveLightbox(step){if(!lbList.length)return;lbIndex=(lbIndex+step+lbList.length)%lbList.length;updateLightbox()}
+document.getElementById('lbPrev').onclick=function(){moveLightbox(-1)};
+document.getElementById('lbNext').onclick=function(){moveLightbox(1)};
+document.getElementById('lbClose').onclick=function(){document.getElementById('lb').className=''};
+document.getElementById('lb').onclick=function(e){if(e.target.id==='lb')this.className=''};
+document.addEventListener('keydown',function(e){if(document.getElementById('lb').className!=='open')return;
+if(e.key==='Escape')document.getElementById('lb').className='';
+if(e.key==='ArrowLeft')moveLightbox(1);if(e.key==='ArrowRight')moveLightbox(-1)});
+var lbX=null,lbEl=document.getElementById('lb'),lbImgEl=document.getElementById('lbImg');
+document.getElementById('lbZoom').onclick=function(e){e.stopPropagation();setZoom(lbScale>1.01?1:2.2)};
+lbImgEl.addEventListener('dblclick',function(e){e.preventDefault();setZoom(lbScale>1.01?1:2.2)});
+lbEl.addEventListener('wheel',function(e){e.preventDefault();setZoom(lbScale*(e.deltaY<0?1.15:0.87))},{passive:false});
+var pinchD=0,pinchS=1,panX=0,panY=0,panTx=0,panTy=0,lastTap=0,moved=false;
+function dist(t){var dx=t[0].clientX-t[1].clientX,dy=t[0].clientY-t[1].clientY;return Math.sqrt(dx*dx+dy*dy)}
+lbEl.addEventListener('touchstart',function(e){moved=false;
+if(e.touches.length===2){pinchD=dist(e.touches);pinchS=lbScale;lbX=null}
+else if(e.touches.length===1){lbX=e.touches[0].clientX;panX=e.touches[0].clientX;panY=e.touches[0].clientY;panTx=lbTx;panTy=lbTy}},{passive:true});
+lbEl.addEventListener('touchmove',function(e){
+if(e.touches.length===2&&pinchD){e.preventDefault();moved=true;setZoom(pinchS*dist(e.touches)/pinchD)}
+else if(e.touches.length===1&&lbScale>1.01){e.preventDefault();moved=true;
+lbTx=panTx+(e.touches[0].clientX-panX);lbTy=panTy+(e.touches[0].clientY-panY);applyZoom()}},{passive:false});
+lbEl.addEventListener('touchend',function(e){
+if(e.touches.length===0&&!moved&&e.changedTouches.length===1){
+var now=Date.now();
+if(now-lastTap<320){setZoom(lbScale>1.01?1:2.2);lastTap=0;lbX=null;return}
+lastTap=now;}
+if(lbX===null||lbScale>1.01){lbX=null;return}
+var dx=e.changedTouches[0].clientX-lbX;
+if(Math.abs(dx)>40)moveLightbox(dx<0?1:-1);lbX=null},{passive:true});
+var mouseDown=false,mx=0,my=0,mtx=0,mty=0;
+lbImgEl.addEventListener('mousedown',function(e){if(lbScale<=1.01)return;mouseDown=true;mx=e.clientX;my=e.clientY;mtx=lbTx;mty=lbTy;e.preventDefault()});
+document.addEventListener('mousemove',function(e){if(!mouseDown)return;lbTx=mtx+(e.clientX-mx);lbTy=mty+(e.clientY-my);applyZoom()});
+document.addEventListener('mouseup',function(){mouseDown=false});
+var si=0,showTimer;
+var showWorks=works.slice(0,6);
+function show(i){si=(i+showWorks.length)%showWorks.length;var w=showWorks[si];
+document.getElementById('showImg').src=w.img;
+document.getElementById('showCap').textContent=w.t+' — '+w.s;
+document.getElementById('showCount').textContent=(si+1)+' / '+showWorks.length;}
+function restartShow(){clearInterval(showTimer);showTimer=setInterval(function(){show(si+1)},4500)}
+document.getElementById('next').onclick=function(){show(si+1);restartShow()};
+document.getElementById('prev').onclick=function(){show(si-1);restartShow()};
+var sx=null,sc=document.querySelector('.showcase');
+sc.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+sc.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
+if(Math.abs(dx)>40){show(si+(dx<0?1:-1));restartShow()}sx=null},{passive:true});
+show(0);restartShow();
+var toTop=document.getElementById('toTop');
+function toggleToTop(){var y=window.scrollY;toTop.className=y>600?'show':'';document.getElementById('miniNav').className=y>520?'show':''}
+window.addEventListener('scroll',toggleToTop,{passive:true});toggleToTop();
+toTop.onclick=function(){var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+</script></body></html>
